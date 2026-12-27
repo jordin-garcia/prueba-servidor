@@ -1,0 +1,6 @@
+.tabla-visitas { width: 100%; border-collapse: collapse; }
+.tabla-visitas th, .tabla-visitas td { padding: 0.25rem 0.5rem; text-align: left; border-bottom: 1px solid #767676; }
+.tabla-visitas__celda { display: flex; align-items: center; gap: 0.5rem; }
+.tabla-visitas__numero { min-width: 2ch; }
+.tabla-visitas__pista { display: block; flex: 1; min-width: 0; }
+.tabla-visitas__barra { display: block; height: 0.75rem; background: #1a56a0; }
