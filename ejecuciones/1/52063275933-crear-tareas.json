@@ -1,0 +1,20 @@
+{
+  "proyecto": "jordin-garcia/prueba-servidor",
+  "issue": 1,
+  "tipo": "especificacion",
+  "rol": "crear-tareas",
+  "urlEjecucion": "https://github.com/jordin-garcia/prueba-servidor/actions/runs/52063275933/attempts/1",
+  "modelo": null,
+  "inicio": "2026-12-27T05:32:52.373Z",
+  "fin": "2026-12-27T05:32:52.373Z",
+  "duracionSeg": 0,
+  "resultado": "termino",
+  "estadoResultante": "factory:en-curso",
+  "turnos": 0,
+  "costoEstimadoUsd": null,
+  "herramientas": {},
+  "permisosDenegados": [],
+  "datos": {
+    "cupo": null
+  }
+}
