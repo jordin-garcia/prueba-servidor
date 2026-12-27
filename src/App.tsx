@@ -1,3 +1,4 @@
+import './no-existe';
 const NOMBRE = 'prueba-servidor';
 
 export function App() {
