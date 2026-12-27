@@ -1,0 +1,30 @@
+{
+  "proyecto": "jordin-garcia/prueba-servidor",
+  "issue": 1,
+  "tipo": "especificacion",
+  "rol": "planificador",
+  "urlEjecucion": "https://github.com/jordin-garcia/prueba-servidor/actions/runs/52061334197/attempts/1",
+  "modelo": "opus",
+  "inicio": "2026-12-27T05:14:12.945Z",
+  "fin": "2026-12-27T05:15:53.805Z",
+  "duracionSeg": 101,
+  "resultado": "termino",
+  "estadoResultante": "factory:plan-propuesto",
+  "turnos": 24,
+  "costoEstimadoUsd": 0.5334808,
+  "herramientas": {
+    "Glob": 1,
+    "Read": 21,
+    "StructuredOutput": 1
+  },
+  "permisosDenegados": [],
+  "datos": {
+    "cupo": {
+      "cincoHoras": 0.04,
+      "sieteDias": 0.16,
+      "reiniciaCincoHoras": "2026-12-27T08:40:00.000Z",
+      "reiniciaSieteDias": "2026-12-31T10:00:00.000Z",
+      "rechazado": false
+    }
+  }
+}
