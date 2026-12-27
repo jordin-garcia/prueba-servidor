@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import { diaCorto, porcentajeBarra, sumarVisitas, textoVisitas, validarDias } from './visitas';
 
-const treinta = Array.from({ length: 30 }, (_, i) => ({ dia: `2026-12-${String(i + 1).padStart(2, '0')}`, total: i }));
+const treinta = Array.from({ length: 30 }, (_, i) => ({ dia: `2026-12-${String(i + 1).padStart(2, '0')}`, total: i, moviles: 0, escritorio: 0, sinClasificar: i }));
 
 test('textoVisitas usa singular solo con 1', () => {
   expect(textoVisitas(1)).toBe('1 visita');
@@ -14,7 +14,8 @@ test('diaCorto corta el texto sin usar fechas', () => {
 });
 
 test('sumarVisitas suma los totales', () => {
-  expect(sumarVisitas([{ dia: '2026-12-26', total: 2 }, { dia: '2026-12-27', total: 3 }])).toBe(5);
+  const base = { moviles: 0, escritorio: 0, sinClasificar: 0 };
+  expect(sumarVisitas([{ dia: '2026-12-26', total: 2, ...base }, { dia: '2026-12-27', total: 3, ...base }])).toBe(5);
   expect(sumarVisitas([])).toBe(0);
 });
 
@@ -35,4 +36,8 @@ test('validarDias rechaza lo que no es válido', () => {
   expect(validarDias({ dias: [...treinta.slice(1), { dia: 'hoy', total: 1 }] })).toBeNull();
   expect(validarDias({ dias: [...treinta.slice(1), { dia: '2026-12-30', total: -1 }] })).toBeNull();
   expect(validarDias({ dias: [...treinta.slice(1), { dia: '2026-12-30', total: '1' }] })).toBeNull();
+  const completo = { dia: '2026-12-30', total: 1, moviles: 0, escritorio: 0, sinClasificar: 1 };
+  expect(validarDias({ dias: [...treinta.slice(1), completo] })).not.toBeNull();
+  expect(validarDias({ dias: [...treinta.slice(1), { ...completo, moviles: undefined }] })).toBeNull();
+  expect(validarDias({ dias: [...treinta.slice(1), { ...completo, sinClasificar: '1' }] })).toBeNull();
 });
