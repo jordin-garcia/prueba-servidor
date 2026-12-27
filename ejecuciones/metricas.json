@@ -1,10 +1,10 @@
 {
   "metricas": {
-    "tareasHechas": 2,
+    "tareasHechas": 3,
     "tareasBloqueadas": 0,
     "rondasPorTarea": 1,
-    "costoEstimadoPorTareaUsd": 0.6097,
-    "turnosPorTarea": 35,
+    "costoEstimadoPorTareaUsd": 0.6712,
+    "turnosPorTarea": 41,
     "pausasPorCupo": 0,
     "problemasTrasMerge": 0
   },
