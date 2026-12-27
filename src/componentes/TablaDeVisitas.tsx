@@ -15,6 +15,9 @@ export function TablaDeVisitas({ dias }: Props) {
         <tr>
           <th scope="col">Día</th>
           <th scope="col">Visitas</th>
+          <th scope="col">Móvil</th>
+          <th scope="col">Escritorio</th>
+          <th scope="col">Sin clasificar</th>
         </tr>
       </thead>
       <tbody>
@@ -33,6 +36,9 @@ export function TablaDeVisitas({ dias }: Props) {
                 </span>
               </div>
             </td>
+            <td>{d.moviles}</td>
+            <td>{d.escritorio}</td>
+            <td>{d.sinClasificar}</td>
           </tr>
         ))}
       </tbody>

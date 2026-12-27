@@ -3,6 +3,7 @@ import { TablaDeVisitas } from './componentes/TablaDeVisitas';
 import { sumarVisitas, textoVisitas, validarDias, type DiaVisitas } from './logica/visitas';
 
 const NOMBRE = 'prueba-servidor';
+const ANCHO_MOVIL = 720;
 
 async function leerVisitas(): Promise<DiaVisitas[] | null> {
   try {
@@ -16,7 +17,12 @@ async function leerVisitas(): Promise<DiaVisitas[] | null> {
 
 async function contarVisita(): Promise<boolean> {
   try {
-    const respuesta = await fetch('/api/visitas', { method: 'POST' });
+    const dispositivo = window.innerWidth < ANCHO_MOVIL ? 'movil' : 'escritorio';
+    const respuesta = await fetch('/api/visitas', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ dispositivo }),
+    });
     return respuesta.ok;
   } catch {
     return false;

@@ -12,6 +12,9 @@ function datos(ultimo = 1, primero = 0) {
     dias: Array.from({ length: 30 }, (_, i) => ({
       dia: i === 29 ? '2026-12-27' : `2026-11-${String(i + 1).padStart(2, '0')}`,
       total: i === 29 ? ultimo : i === 0 ? primero : 0,
+      moviles: 0,
+      escritorio: 0,
+      sinClasificar: i === 29 ? ultimo : i === 0 ? primero : 0,
     })),
   };
 }
@@ -37,6 +40,28 @@ test('un POST y después un GET; muestra carga y luego los datos', async () => {
   expect(screen.getByText('Últimos 30 días: 5 visitas')).toBeTruthy();
   expect(screen.getByText('Los días se cuentan en hora local (UTC-6).')).toBeTruthy();
   expect(screen.queryByText('Proyecto creado por la factory.')).toBeNull();
+});
+
+test.each([[500, 'movil'], [1024, 'escritorio'], [720, 'escritorio'], [719, 'movil']])('con ancho %i el único POST lleva %s', async (ancho, dispositivo) => {
+  vi.stubGlobal('innerWidth', ancho);
+  const f = simular(() => respuesta({}), () => respuesta(datos(1)));
+  render(<App />);
+  await screen.findByText('Hoy: 1 visita');
+  const posts = f.mock.calls.filter((c) => c[1]?.method === 'POST');
+  expect(posts).toHaveLength(1);
+  expect(posts[0]?.[1]?.body).toBe(JSON.stringify({ dispositivo }));
+  expect(posts[0]?.[1]?.headers).toEqual({ 'content-type': 'application/json' });
+});
+
+test('la tabla muestra las columnas del desglose con sus valores', async () => {
+  const d = datos(7);
+  Object.assign(d.dias[29]!, { moviles: 3, escritorio: 2, sinClasificar: 2 });
+  simular(() => respuesta({}), () => respuesta(d));
+  render(<App />);
+  await screen.findByText('Hoy: 7 visitas');
+  for (const nombre of ['Día', 'Visitas', 'Móvil', 'Escritorio', 'Sin clasificar']) expect(screen.getByRole('columnheader', { name: nombre })).toBeTruthy();
+  const celdas = within(screen.getAllByRole('row')[1]!).getAllByRole('cell').map((c) => c.textContent);
+  expect(celdas).toEqual(['27/12', '7', '3', '2', '2']);
 });
 
 test('singular, tabla de 30 filas con barras proporcionales', async () => {

@@ -1,6 +1,9 @@
 export interface DiaVisitas {
   dia: string;
   total: number;
+  moviles: number;
+  escritorio: number;
+  sinClasificar: number;
 }
 
 const DIAS_ESPERADOS = 30;
@@ -33,10 +36,11 @@ export function validarDias(datos: unknown): DiaVisitas[] | null {
   const validos: DiaVisitas[] = [];
   for (const d of dias as unknown[]) {
     if (typeof d !== 'object' || d === null) return null;
-    const { dia, total } = d as Record<string, unknown>;
+    const { dia, total, moviles, escritorio, sinClasificar } = d as Record<string, unknown>;
     if (typeof dia !== 'string' || !FORMATO_DIA.test(dia)) return null;
-    if (typeof total !== 'number' || !Number.isInteger(total) || total < 0) return null;
-    validos.push({ dia, total });
+    const contadores = [total, moviles, escritorio, sinClasificar];
+    if (!contadores.every((n): n is number => typeof n === 'number' && Number.isInteger(n) && n >= 0)) return null;
+    validos.push({ dia, total: total as number, moviles: moviles as number, escritorio: escritorio as number, sinClasificar: sinClasificar as number });
   }
   return validos;
 }

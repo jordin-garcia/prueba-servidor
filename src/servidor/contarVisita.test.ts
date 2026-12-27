@@ -30,6 +30,26 @@ test('varios POST a la vez suben el total exactamente en su número', async () =
   expect(await (await sumar()).json()).toEqual({ dia: '2026-12-27', total: 11 });
 });
 
+const enviar = (cuerpo: string) => manejar(new Request('https://x/api/visitas', { method: 'POST', body: cuerpo, headers: { 'content-type': 'application/json' } }));
+const leerHoy = async () => ((await (await manejar(new Request('https://x/api/visitas'))).json()) as { dias: Record<string, unknown>[] }).dias[29];
+
+test('POST con dispositivo suma a su columna y sin cuerpo queda sin clasificar', async () => {
+  const r = await enviar('{"dispositivo":"movil"}');
+  expect([r.status, r.headers.get('cache-control'), await r.json()]).toEqual([200, 'no-store', { dia: '2026-12-27', total: 1 }]);
+  await enviar('{"dispositivo":"escritorio"}');
+  await sumar();
+  expect(await leerHoy()).toEqual({ dia: '2026-12-27', total: 3, moviles: 1, escritorio: 1, sinClasificar: 1 });
+});
+
+test('un cuerpo inválido responde 400 con error y no suma nada', async () => {
+  for (const cuerpo of ['no es json', '{"dispositivo":"tablet"}']) {
+    const r = await enviar(cuerpo);
+    expect(r.status).toBe(400);
+    expect(await r.json()).toEqual({ error: expect.any(String) });
+  }
+  expect((await leerHoy())?.['total']).toBe(0);
+});
+
 test('si la base falla responde 500 sin su mensaje', async () => {
   const registro = vi.spyOn(console, 'error').mockImplementation(() => {});
   const falla = crearManejador({ consultar: async () => { throw new Error('secreto'); }, commit: 'x' });
