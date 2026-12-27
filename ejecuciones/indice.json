@@ -254,5 +254,27 @@
       "cambiosPedidosPor": null,
       "cupo": null
     }
+  },
+  {
+    "proyecto": "jordin-garcia/prueba-servidor",
+    "issue": 10,
+    "tipo": "tarea",
+    "rol": "verificador",
+    "urlEjecucion": "https://github.com/jordin-garcia/prueba-servidor/actions/runs/52065006987/attempts/1",
+    "modelo": null,
+    "inicio": "2026-12-27T05:50:10.734Z",
+    "fin": "2026-12-27T05:50:10.734Z",
+    "duracionSeg": 0,
+    "resultado": "termino",
+    "estadoResultante": "factory:hecha",
+    "turnos": 0,
+    "costoEstimadoUsd": null,
+    "herramientas": {},
+    "permisosDenegados": [],
+    "datos": {
+      "sana": true,
+      "motivos": [],
+      "cupo": null
+    }
   }
 ]
