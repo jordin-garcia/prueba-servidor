@@ -117,5 +117,28 @@
         "rechazado": false
       }
     }
+  },
+  {
+    "proyecto": "jordin-garcia/prueba-servidor",
+    "issue": 9,
+    "tipo": "tarea",
+    "rol": "puerta",
+    "modelo": null,
+    "inicio": "2026-12-27T05:41:00.739Z",
+    "fin": "2026-12-27T05:41:13.232Z",
+    "urlEjecucion": "https://github.com/jordin-garcia/prueba-servidor/actions/runs/52064105523/attempts/1",
+    "duracionSeg": 12,
+    "resultado": "termino",
+    "estadoResultante": "factory:esperando-aprobacion",
+    "turnos": 0,
+    "costoEstimadoUsd": null,
+    "herramientas": {},
+    "permisosDenegados": [],
+    "datos": {
+      "riesgo": "alto",
+      "via": "humana",
+      "cambiosPedidosPor": null,
+      "cupo": null
+    }
   }
 ]
