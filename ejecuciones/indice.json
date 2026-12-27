@@ -162,5 +162,41 @@
       "motivos": [],
       "cupo": null
     }
+  },
+  {
+    "proyecto": "jordin-garcia/prueba-servidor",
+    "issue": 10,
+    "tipo": "tarea",
+    "rol": "implementador",
+    "urlEjecucion": "https://github.com/jordin-garcia/prueba-servidor/actions/runs/52064399520/attempts/1",
+    "modelo": "sonnet",
+    "inicio": "2026-12-27T05:44:54.767Z",
+    "fin": "2026-12-27T05:46:40.379Z",
+    "duracionSeg": 106,
+    "resultado": "termino",
+    "estadoResultante": "factory:en-revision",
+    "turnos": 26,
+    "costoEstimadoUsd": 0.23729170000000002,
+    "herramientas": {
+      "Bash": 8,
+      "Write": 8,
+      "Edit": 8,
+      "StructuredOutput": 1
+    },
+    "permisosDenegados": [
+      "Bash"
+    ],
+    "datos": {
+      "cupo": {
+        "cincoHoras": 0.09,
+        "sieteDias": 0.16,
+        "reiniciaCincoHoras": "2026-12-27T08:40:00.000Z",
+        "reiniciaSieteDias": "2026-12-31T10:00:00.000Z",
+        "rechazado": false
+      },
+      "denegaciones": {
+        "heredoc": 1
+      }
+    }
   }
 ]
