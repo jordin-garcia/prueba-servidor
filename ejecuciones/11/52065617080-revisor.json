@@ -1,0 +1,33 @@
+{
+  "proyecto": "jordin-garcia/prueba-servidor",
+  "issue": 11,
+  "tipo": "tarea",
+  "rol": "revisor",
+  "urlEjecucion": "https://github.com/jordin-garcia/prueba-servidor/actions/runs/52065617080/attempts/1",
+  "modelo": "opus",
+  "inicio": "2026-12-27T05:56:41.152Z",
+  "fin": "2026-12-27T05:57:06.801Z",
+  "duracionSeg": 26,
+  "resultado": "termino",
+  "estadoResultante": "factory:esperando-aprobacion",
+  "turnos": 13,
+  "costoEstimadoUsd": 0.4066788,
+  "herramientas": {
+    "Read": 10,
+    "Grep": 1,
+    "StructuredOutput": 1
+  },
+  "permisosDenegados": [],
+  "datos": {
+    "veredicto": "aprobado",
+    "ronda": 1,
+    "revisorExterno": null,
+    "cupo": {
+      "cincoHoras": 0.13,
+      "sieteDias": 0.16,
+      "reiniciaCincoHoras": "2026-12-27T08:40:00.000Z",
+      "reiniciaSieteDias": "2026-12-31T10:00:00.000Z",
+      "rechazado": false
+    }
+  }
+}
